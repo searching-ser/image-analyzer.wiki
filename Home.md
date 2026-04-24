@@ -98,13 +98,13 @@ Describe el comportamiento observado:
 Incluye evidencia visual del comportamiento del sistema.
 
 ### Configuración 1
-![Monitoreo Config 1](ruta/a/imagen1.png)
+<img width="562" height="966" alt="image" src="https://github.com/user-attachments/assets/3ade4bd6-4ca1-408d-866a-9b2d14eb9b81" />
 
 ### Configuración 2
-![Monitoreo Config 2](ruta/a/imagen2.png)
+<img width="582" height="604" alt="image" src="https://github.com/user-attachments/assets/5901fd88-f199-49e3-a69c-7435da894bdc" />
 
 ### Configuración 3
-![Monitoreo Config 3](ruta/a/imagen3.png)
+<img width="570" height="881" alt="image" src="https://github.com/user-attachments/assets/3782aaec-8d8f-4c89-ac5e-aef009cb96a1" />
 
 ---
 
