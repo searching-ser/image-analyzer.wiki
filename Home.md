@@ -48,7 +48,7 @@ Lista de tareas o procesos:
 
 | Integrante | Sistema Operativo | Procesador | Cores | Threads Físicos | Frecuencia | RAM |
 |-----------|------------------|-----------|-------|----------------|------------|-----|
-| [Nombre]  |                  |           |       |                |            |     |
+| Emiliano  |Windows|Intel(R) Core(TM) i7-14650HX| 16      |       24         | 2.88 GHz|  32GB   |
 | [Nombre]  |                  |           |       |                |            |     |
 
 ---
