@@ -65,7 +65,7 @@ Tiempo total de ejecución bajo distintas configuraciones.
 
 | Integrante | 6 Threads (s) | 12 Threads (s) | 18 Threads (s) | Mejor configuración | Mejora (%) |
 |------------|---------------|----------------|----------------|--------------------|-----------|
-| Emiliano   | 0.438000      | 0.396000       | 0.451000       | 12 threads         | 9.59%     |
+| Emiliano   | 0.426000      | 0.391000       | 0.384000       | 18 threads         | 9.86%     |
 | [Nombre]   |               |                |                |                    |           |
 
 ---
@@ -85,11 +85,11 @@ Describe el comportamiento observado:
 
 > En el experimento se distribuyeron 18 tareas independientes usando OpenMP, correspondientes a 6 transformaciones por cada una de las 3 imágenes. Esta organización permitió que varias operaciones se ejecutaran simultáneamente, aprovechando la capacidad de paralelización del procesador.  
 >  
-> La mejor configuración fue la de 12 threads, con un tiempo total de 0.396 segundos. Comparado con la ejecución con 6 threads, se obtuvo una mejora aproximada del 9.59%. Sin embargo, al aumentar a 18 threads el tiempo subió a 0.451 segundos, lo que indica que agregar más threads no siempre mejora el rendimiento.  
+> La mejor configuración fue la de 18 threads, con un tiempo total de 0.384 segundos. Comparado con la ejecución con 6 threads, se obtuvo una mejora aproximada del 9.86%. También se observó una mejora intermedia con 12 threads, alcanzando 0.391 segundos.  
 >  
-> Este comportamiento puede deberse al overhead de la paralelización y a la sobresuscripción parcial de recursos, ya que el manejo de demasiadas secciones simultáneas puede generar competencia por CPU, memoria caché y acceso a disco. Además, el procesamiento de imágenes BMP involucra operaciones intensivas de lectura y escritura, por lo que el I/O también puede convertirse en un cuello de botella.  
+> Esto indica que, en este equipo, aumentar el número de threads sí mejoró el rendimiento del procesamiento paralelo. Dado que se ejecutan 18 secciones independientes, una configuración de 18 threads permite distribuir mejor la carga de trabajo y aprovechar más los recursos disponibles del procesador.  
 >  
-> En este caso, 12 threads ofrecieron el mejor balance entre paralelismo y costo de administración de hilos.
+> Aun así, el rendimiento no depende únicamente de la CPU; también influyen el acceso a memoria y las operaciones de lectura y escritura de archivos BMP. Sin embargo, en estas pruebas, el equipo mostró un comportamiento estable y una mejora progresiva al incrementar el número de threads.
 
 ---
 
@@ -112,13 +112,13 @@ Incluye evidencia visual del comportamiento del sistema.
 
 | Integrante | Configuración 1 (s) | Configuración 2 (s) | Configuración 3 (s) | Tendencia |
 |------------|-------------------|-------------------|-------------------|-----------|
-| Emiliano   | 0.438000 | 0.396000 | 0.451000 | Mejora hasta 12 threads y luego degradación |
+| Emiliano   | 0.426000 | 0.391000 | 0.384000 | Mejora progresiva al aumentar threads |
 | [Nombre]   |                   |                   |                   |           |
 
 **Notas:**
-- Se observa una mejora inicial al aumentar de 6 a 12 threads  
-- El uso de 18 threads no mejoró el rendimiento y generó mayor tiempo de ejecución  
-- Esto sugiere que existe un punto óptimo antes de que el overhead afecte el desempeño  
+- Se observa una mejora continua al aumentar de 6 a 12 threads y de 12 a 18 threads  
+- La mejor configuración fue 18 threads  
+- Esto sugiere que el equipo pudo aprovechar adecuadamente la carga paralela de 18 secciones  
 - Comparar comportamiento entre equipos permitirá identificar si esta tendencia se repite en otras arquitecturas  
 
 ---
@@ -128,18 +128,18 @@ Incluye evidencia visual del comportamiento del sistema.
 ### Hallazgos clave
 
 - La paralelización con OpenMP permitió ejecutar 18 tareas de procesamiento de imágenes de manera concurrente  
-- La mejor configuración en el equipo de Emiliano fue 12 threads  
-- Aumentar a 18 threads no produjo una mejora adicional y, por el contrario, incrementó el tiempo total  
+- La mejor configuración en el equipo de Emiliano fue 18 threads  
+- El rendimiento mejoró progresivamente al aumentar el número de threads  
 
 ### Limitaciones identificadas
 
 - Arquitectura del procesador y administración de hilos  
-- Overhead de paralelización al incrementar la cantidad de threads  
+- Overhead de paralelización  
 - Cuellos de botella asociados a acceso a memoria y operaciones de I/O sobre archivos BMP  
 
 ### Recomendaciones
 
-- Usar 12 threads como configuración óptima en este equipo  
+- Usar 18 threads como configuración óptima en este equipo  
 - Mantener la paralelización por secciones cuando las tareas son independientes  
 - Como mejora futura, reducir operaciones de lectura/escritura y optimizar el manejo de memoria  
 
