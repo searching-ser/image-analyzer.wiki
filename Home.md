@@ -138,6 +138,13 @@ Durante la prueba, Activity Monitor mostró la información del proceso de forma
 Solo fue posible capturar evidencia completa en una ejecución con 6 threads.
 <img width="883" height="607" alt="Screenshot 2026-04-24 at 6 56 35 p m" src="https://github.com/user-attachments/assets/eb3f130a-12b1-4eea-8ed1-e4a8dd3986fc" />
 
+### Diego — Intel Core i5-11400F · Windows
+
+### Configuración 1
+
+### Configuración 2
+
+### Configuración 3
 
 ---
 
