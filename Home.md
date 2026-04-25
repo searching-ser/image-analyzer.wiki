@@ -59,7 +59,7 @@ Tiempo total de ejecución bajo distintas configuraciones.
 | Integrante | 6 Threads (s) | 12 Threads (s) | 18 Threads (s) | Mejor configuración | Mejora (%) |
 |------------|---------------|----------------|----------------|--------------------|-----------|
 | Emiliano   | 0.426000      | 0.391000       | 0.384000       | 18 threads         | 9.86%     |
-| Diego      |               |                |                |                    |           |
+| Diego      | 2.632000    |     2.801000            |  0.772000   |         18 threads             |   70.67%         |
 | Sergio.    | 0.667509      | 0.557168       | 0.554302       | 18 threads         | 16.96%    |
 
 ---
