@@ -141,6 +141,8 @@ Solo fue posible capturar evidencia completa en una ejecución con 6 threads.
 ### Diego — Intel Core i5-11400F · Windows
 
 ### Configuración 1
+<img width="572" height="656" alt="configuracion1" src="https://github.com/user-attachments/assets/49a93a78-379e-48ae-96c3-8e0fc691f8a6" />
+
 
 ### Configuración 2
 
