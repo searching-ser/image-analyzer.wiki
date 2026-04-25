@@ -55,7 +55,9 @@ Lista de tareas o procesos:
 | Integrante | Sistema Operativo | Procesador | Cores | Threads Físicos | Frecuencia | RAM |
 |-----------|------------------|-----------|-------|----------------|------------|-----|
 | Emiliano  | Windows | Intel(R) Core(TM) i7-14650HX | 16 | 24 | 2.88 GHz | 32 GB |
+| Diego  | Windows      |11th Gen Intel(R) Core i5-11400F  |  6     |     12           |  2.60GHz          |  32 GB   |
 | [Nombre]  |                  |           |       |                |            |     |
+
 
 ---
 
@@ -66,6 +68,7 @@ Tiempo total de ejecución bajo distintas configuraciones.
 | Integrante | 6 Threads (s) | 12 Threads (s) | 18 Threads (s) | Mejor configuración | Mejora (%) |
 |------------|---------------|----------------|----------------|--------------------|-----------|
 | Emiliano   | 0.426000      | 0.391000       | 0.384000       | 18 threads         | 9.86%     |
+| Diego      |               |                |                |                    |           |
 | [Nombre]   |               |                |                |                    |           |
 
 ---
