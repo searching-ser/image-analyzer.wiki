@@ -145,8 +145,10 @@ Solo fue posible capturar evidencia completa en una ejecución con 6 threads.
 
 
 ### Configuración 2
+<img width="577" height="664" alt="Configuracion2" src="https://github.com/user-attachments/assets/e5e858ab-050c-494c-ac44-54200a5b1ad1" />
 
 ### Configuración 3
+<img width="566" height="663" alt="configuracion3" src="https://github.com/user-attachments/assets/7bc78bc0-7a3f-465b-9ae9-47f7453af1f9" />
 
 ---
 
@@ -156,6 +158,7 @@ Solo fue posible capturar evidencia completa en una ejecución con 6 threads.
 |------------|-------------------|-------------------|-------------------|-----------|
 | Emiliano   | 0.426000 | 0.391000 | 0.384000 | Mejora progresiva al aumentar threads |
 | Sergio     | 0.667509 | 0.557168 | 0.554302 | Mejora notable de 6 a 12 threads y se estabiliza en 18 threads |
+| Diego | 2.632000    |2.801000| 0.772000 |Comportamiento irregular, con bajo rendimiento inicial y mejora significativa únicamente al usar 18 threads|
 
 **Notas:**
 - Se observa una mejora continua al aumentar de 6 a 12 threads y de 12 a 18 threads  
