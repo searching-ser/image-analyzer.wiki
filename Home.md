@@ -110,6 +110,14 @@ Incluye evidencia visual del comportamiento del sistema.
 ### Configuración 3
 <img width="570" height="881" alt="image" src="https://github.com/user-attachments/assets/3782aaec-8d8f-4c89-ac5e-aef009cb96a1" />
 
+
+### Sergio — Apple M1 · macOS
+Durante la prueba, Activity Monitor mostró la información del proceso de forma inconsistente. Esto probablemente se debe a que el programa tiene un tiempo de ejecución muy corto, por lo que el proceso termina antes de que Activity Monitor pueda actualizar y mostrar todos los datos de rendimiento.
+
+Solo fue posible capturar evidencia completa en una ejecución con 6 threads.
+<img width="883" height="607" alt="Screenshot 2026-04-24 at 6 56 35 p m" src="https://github.com/user-attachments/assets/eb3f130a-12b1-4eea-8ed1-e4a8dd3986fc" />
+
+
 ---
 
 ## 7. Comparativa general
@@ -117,7 +125,7 @@ Incluye evidencia visual del comportamiento del sistema.
 | Integrante | Configuración 1 (s) | Configuración 2 (s) | Configuración 3 (s) | Tendencia |
 |------------|-------------------|-------------------|-------------------|-----------|
 | Emiliano   | 0.426000 | 0.391000 | 0.384000 | Mejora progresiva al aumentar threads |
-| [Nombre]   |                   |                   |                   |           |
+| Sergio     | 0.667509 | 0.557168 | 0.554302 | Mejora notable de 6 a 12 threads y se estabiliza en 18 threads |
 
 **Notas:**
 - Se observa una mejora continua al aumentar de 6 a 12 threads y de 12 a 18 threads  
