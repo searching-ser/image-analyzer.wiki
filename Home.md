@@ -95,7 +95,7 @@ Esto indica que, aunque usar más threads mejora el tiempo de ejecución, despu�
 
 En general, 18 threads obtuvo el mejor tiempo, pero 12 threads ofrece un rendimiento casi igual y puede considerarse una configuración más equilibrada.
 
-Diego — Intel Core i5-11400F · Windows
+###Diego — Intel Core i5-11400F · Windows
 
 En las pruebas se ejecutaron 18 tareas correspondientes a distintas transformaciones de imágenes. La mejor configuración fue con 18 threads, alcanzando un tiempo de 0.772 segundos y una mejora del 70.67% respecto a 6 threads.
 
@@ -110,9 +110,9 @@ I/O (lectura/escritura de imágenes): afecta significativamente los tiempos, esp
 Uso de CPU: no se alcanzó ni cerca del 100%, lo que indica que no todo el tiempo se aprovechan completamente los recursos.
 Variabilidad del sistema: A pesar de que se controló esta variable de la mejor manera posible, aún existen muchos procesos en segundo plano en el sistema operativo que pueden impactar los resultados.
 
-Conclusión
 
-Los resultados muestran que aumentar el número de threads puede mejorar el rendimiento, pero no de forma uniforme. También evidencian que el desempeño del programa depende tanto del hardware como de factores del sistema, como el manejo de memoria y operaciones de entrada/salida.
+
+Y para concluir, los resultados muestran que aumentar el número de threads puede mejorar el rendimiento, pero no de forma uniforme. También evidencian que el desempeño del programa depende tanto del hardware como de factores del sistema, como el manejo de memoria y operaciones de entrada/salida.
 
 En este caso, la variabilidad observada resalta la importancia de considerar múltiples ejecuciones y analizar el comportamiento más allá de un solo resultado.
 
