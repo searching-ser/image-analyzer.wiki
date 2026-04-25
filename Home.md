@@ -95,7 +95,7 @@ Esto indica que, aunque usar más threads mejora el tiempo de ejecución, despu�
 
 En general, 18 threads obtuvo el mejor tiempo, pero 12 threads ofrece un rendimiento casi igual y puede considerarse una configuración más equilibrada.
 
-###Diego — Intel Core i5-11400F · Windows
+### Diego — Intel Core i5-11400F · Windows
 
 En las pruebas se ejecutaron 18 tareas correspondientes a distintas transformaciones de imágenes. La mejor configuración fue con 18 threads, alcanzando un tiempo de 0.772 segundos y una mejora del 70.67% respecto a 6 threads.
 
