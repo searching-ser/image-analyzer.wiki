@@ -4,20 +4,11 @@
 
 ## 1. Descripción del problema
 
-Describe brevemente el objetivo del proyecto.
+El objetivo del proyecto es procesar tres imágenes BMP de gran tamaño aplicando seis transformaciones distintas sobre cada una. Las operaciones realizadas son inversión vertical en escala de grises, inversión vertical a color, inversión horizontal en escala de grises, inversión horizontal a color, desenfoque a color y desenfoque en escala de grises.  
+ 
+El enfoque técnico del proyecto consiste en paralelizar el procesamiento a nivel de tareas usando OpenMP, de manera que cada transformación se ejecute como una sección independiente dentro de una región paralela. En total se generan 18 secciones de trabajo: 6 para la primera imagen, 6 para la segunda y 6 para la tercera.  
 
-- ¿Qué se está procesando?  
-- ¿Qué tipo de operaciones o transformaciones se aplican?  
-- ¿Cuál es el enfoque técnico? (ej. paralelización, optimización, etc.)  
-- ¿Qué herramientas o tecnologías se usan? (ej. OpenMP, CUDA, multithreading, etc.)
-
-**Descripción:**
-
-> El objetivo del proyecto es procesar tres imágenes BMP de gran tamaño aplicando seis transformaciones distintas sobre cada una. Las operaciones realizadas son inversión vertical en escala de grises, inversión vertical a color, inversión horizontal en escala de grises, inversión horizontal a color, desenfoque a color y desenfoque en escala de grises.  
->  
-> El enfoque técnico del proyecto consiste en paralelizar el procesamiento a nivel de tareas usando OpenMP, de manera que cada transformación se ejecute como una sección independiente dentro de una región paralela. En total se generan 18 secciones de trabajo: 6 para la primera imagen, 6 para la segunda y 6 para la tercera.  
->  
-> Para evaluar el rendimiento del equipo, se ejecutó el programa con 6, 12 y 18 threads, registrando el tiempo total de ejecución en cada configuración. La implementación fue desarrollada en lenguaje C utilizando OpenMP para la paralelización.
+Para evaluar el rendimiento del equipo, se ejecutó el programa con 6, 12 y 18 threads, registrando el tiempo total de ejecución en cada configuración. La implementación fue desarrollada en lenguaje C utilizando OpenMP para la paralelización.
 
 ---
 
@@ -56,7 +47,7 @@ Lista de tareas o procesos:
 |-----------|------------------|-----------|-------|----------------|------------|-----|
 | Emiliano  | Windows | Intel(R) Core(TM) i7-14650HX | 16 | 24 | 2.88 GHz | 32 GB |
 | Diego  | Windows      |11th Gen Intel(R) Core i5-11400F  |  6     |     12           |  2.60GHz          |  32 GB   |
-| [Nombre]  |                  |           |       |                |            |     |
+| Sergio | macOS 26.4.1 | Apple M1 | 8 | 8 | Hasta 3.2 GHz aprox. | 8 GB |
 
 
 ---
@@ -69,7 +60,7 @@ Tiempo total de ejecución bajo distintas configuraciones.
 |------------|---------------|----------------|----------------|--------------------|-----------|
 | Emiliano   | 0.426000      | 0.391000       | 0.384000       | 18 threads         | 9.86%     |
 | Diego      |               |                |                |                    |           |
-| [Nombre]   |               |                |                |                    |           |
+| Sergio.    | 0.667509      | 0.557168       | 0.554302       | 18 threads         | 16.96%    |
 
 ---
 
@@ -86,13 +77,23 @@ Describe el comportamiento observado:
 
 **Análisis:**
 
-> En el experimento se distribuyeron 18 tareas independientes usando OpenMP, correspondientes a 6 transformaciones por cada una de las 3 imágenes. Esta organización permitió que varias operaciones se ejecutaran simultáneamente, aprovechando la capacidad de paralelización del procesador.  
->  
-> La mejor configuración fue la de 18 threads, con un tiempo total de 0.384 segundos. Comparado con la ejecución con 6 threads, se obtuvo una mejora aproximada del 9.86%. También se observó una mejora intermedia con 12 threads, alcanzando 0.391 segundos.  
->  
-> Esto indica que, en este equipo, aumentar el número de threads sí mejoró el rendimiento del procesamiento paralelo. Dado que se ejecutan 18 secciones independientes, una configuración de 18 threads permite distribuir mejor la carga de trabajo y aprovechar más los recursos disponibles del procesador.  
->  
-> Aun así, el rendimiento no depende únicamente de la CPU; también influyen el acceso a memoria y las operaciones de lectura y escritura de archivos BMP. Sin embargo, en estas pruebas, el equipo mostró un comportamiento estable y una mejora progresiva al incrementar el número de threads.
+En el experimento se distribuyeron 18 tareas independientes usando OpenMP, correspondientes a 6 transformaciones por cada una de las 3 imágenes. Esta organización permitió que varias operaciones se ejecutaran simultáneamente, aprovechando la capacidad de paralelización del procesador.  
+ 
+La mejor configuración fue la de 18 threads, con un tiempo total de 0.384 segundos. Comparado con la ejecución con 6 threads, se obtuvo una mejora aproximada del 9.86%. También se observó una mejora intermedia con 12 threads, alcanzando 0.391 segundos.  
+
+Esto indica que, en este equipo, aumentar el número de threads sí mejoró el rendimiento del procesamiento paralelo. Dado que se ejecutan 18 secciones independientes, una configuración de 18 threads permite distribuir mejor la carga de trabajo y aprovechar más los recursos disponibles del procesador.  
+
+Aun así, el rendimiento no depende únicamente de la CPU; también influyen el acceso a memoria y las operaciones de lectura y escritura de archivos BMP. Sin embargo, en estas pruebas, el equipo mostró un comportamiento estable y una mejora progresiva al incrementar el número de threads.
+
+### Sergio — Apple M1 · macOS
+
+En el experimento se ejecutaron 18 tareas independientes con OpenMP, correspondientes a 6 transformaciones aplicadas a 3 imágenes. Esto permitió aprovechar el paralelismo del procesador Apple M1.
+
+La mejor configuración fue la de 18 threads, con un tiempo de 0.554302 segundos y una mejora aproximada del 16.96% respecto a 6 threads. Sin embargo, la diferencia entre 12 y 18 threads fue mínima, por lo que el rendimiento prácticamente se estabilizó.
+
+Esto indica que, aunque usar más threads mejora el tiempo de ejecución, después de cierto punto el beneficio disminuye. En el Apple M1, que tiene 8 núcleos físicos, usar 12 o 18 threads puede generar overhead y sobresuscripción.
+
+En general, 18 threads obtuvo el mejor tiempo, pero 12 threads ofrece un rendimiento casi igual y puede considerarse una configuración más equilibrada.
 
 ---
 
