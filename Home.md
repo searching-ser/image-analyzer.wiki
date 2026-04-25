@@ -95,6 +95,27 @@ Esto indica que, aunque usar más threads mejora el tiempo de ejecución, despu�
 
 En general, 18 threads obtuvo el mejor tiempo, pero 12 threads ofrece un rendimiento casi igual y puede considerarse una configuración más equilibrada.
 
+Diego — Intel Core i5-11400F · Windows
+
+En las pruebas se ejecutaron 18 tareas correspondientes a distintas transformaciones de imágenes. La mejor configuración fue con 18 threads, alcanzando un tiempo de 0.772 segundos y una mejora del 70.67% respecto a 6 threads.
+
+Sin embargo, los resultados no mostraron un comportamiento completamente consistente. Por ejemplo la ejecución con 12 threads (2.801 s) fue más lenta que con 6 threads, y en pruebas repetidas se observaron variaciones importantes en los tiempos (desde ~20 s hasta ~1 s bajo las mismas condiciones).
+
+Configuración y comportamiento
+
+Aunque el uso de más threads mejoró el rendimiento en el mejor caso, el comportamiento no fue progresivo. Esto sugiere que el desempeño está influenciado no solo por el número de threads, sino también por otros factores del sistema.
+
+Factores que influyen
+I/O (lectura/escritura de imágenes): afecta significativamente los tiempos, especialmente dependiendo del uso de caché.
+Uso de CPU: no se alcanzó ni cerca del 100%, lo que indica que no todo el tiempo se aprovechan completamente los recursos.
+Variabilidad del sistema: A pesar de que se controló esta variable de la mejor manera posible, aún existen muchos procesos en segundo plano en el sistema operativo que pueden impactar los resultados.
+
+Conclusión
+
+Los resultados muestran que aumentar el número de threads puede mejorar el rendimiento, pero no de forma uniforme. También evidencian que el desempeño del programa depende tanto del hardware como de factores del sistema, como el manejo de memoria y operaciones de entrada/salida.
+
+En este caso, la variabilidad observada resalta la importancia de considerar múltiples ejecuciones y analizar el comportamiento más allá de un solo resultado.
+
 ---
 
 ## 6. Monitoreo del sistema
