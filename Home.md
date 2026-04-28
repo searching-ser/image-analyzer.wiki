@@ -159,6 +159,8 @@ Solo fue posible capturar evidencia completa en una ejecución con 6 threads.
 | Emiliano   | 0.426000 | 0.391000 | 0.384000 | Mejora progresiva al aumentar threads |
 | Sergio     | 0.667509 | 0.557168 | 0.554302 | Mejora notable de 6 a 12 threads y se estabiliza en 18 threads |
 | Diego | 2.632000    |2.801000| 0.772000 |Comportamiento irregular, con bajo rendimiento inicial y mejora significativa únicamente al usar 18 threads|
+<img width="640" height="480" alt="grafica_configuraciones" src="https://github.com/user-attachments/assets/8babc442-62cb-42f6-b186-24f362b31a51" />
+
 
 **Notas:**
 - Se observa una mejora continua al aumentar de 6 a 12 threads y de 12 a 18 threads  
@@ -167,6 +169,7 @@ Solo fue posible capturar evidencia completa en una ejecución con 6 threads.
 - Comparar comportamiento entre equipos permitirá identificar si esta tendencia se repite en otras arquitecturas  
 
 ---
+
 
 ## 8. Conclusión global
 
