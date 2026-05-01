@@ -277,25 +277,39 @@ Abre una ventana emergente donde se puede mostrar información del equipo.
 La integración se realiza de la siguiente manera:
 
 **1.** El usuario selecciona imágenes y configuraciones.
+
 **2.** La interfaz construye un comando dinámico.
+
 **3.** Se ejecuta el ejecutable en C usando subprocess.
+
 **4.** El programa en C recibe:
+
 *    Rutas de imágenes
 *    Flags de procesamiento
 *    Número de threads
+
 **5.** Se ejecutan las transformaciones en paralelo con OpenMP.
+
 **6.** La salida del programa regresa a Python.
+
 **7.** Se muestra en la interfaz.
 
 ### Flujo completo de ejecución
 
 **1.** El usuario carga imágenes
+
 **2.** Selecciona los tipos de procesamiento
+
 **3.** Elige el número de threads
+
 **4.** Presiona "Procesar"
+
 **5.** Python ejecuta el programa en C
+
 **6.** C procesa las imágenes en paralelo
+
 **7.** Se muestran los resultados en pantalla
+
 
 ## 9. Trabajo futuro (opcional)
 
