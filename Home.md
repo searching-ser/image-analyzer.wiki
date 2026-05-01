@@ -193,8 +193,8 @@ Solo fue posible capturar evidencia completa en una ejecución con 6 threads.
 
 ---
 
-Documentación de la Interfaz y su Integración
-Descripción general
+### Documentación de la Interfaz y su Integración
+**Descripción general**
 
 Se desarrolló una interfaz gráfica utilizando PySide6, la cual permite al usuario interactuar de forma sencilla con el programa principal desarrollado en C.
 
