@@ -198,104 +198,104 @@ Solo fue posible capturar evidencia completa en una ejecución con 6 threads.
 
 Se desarrolló una interfaz gráfica utilizando PySide6, la cual permite al usuario interactuar de forma sencilla con el programa principal desarrollado en C.
 
-La interfaz funciona como una capa visual que recibe entradas del usuario (imágenes, tipo de procesamiento y número de threads) y ejecuta el programa para_image.exe mediante el uso de subprocess.
+La interfaz funciona como una capa visual que recibe entradas del usuario (imágenes, tipo de procesamiento y número de threads) y ejecuta el programa _para_image.exe_ mediante el uso de subprocess.
 
-Elementos de la interfaz y su función
-Área de carga de imágenes (Drag & Drop)
-Permite arrastrar hasta 10 imágenes en formato .bmp
-Incluye botón para selección manual de archivos
+### Elementos de la interfaz y su función
+**Área de carga de imágenes (Drag & Drop)**
 
-Validaciones:
+Permite arrastrar hasta 10 imágenes en formato .bmp. También incluye un botón para seleccionar archivos manualmente.
 
-Solo archivos .bmp
-Máximo 10 imágenes
-No se permiten duplicados
+Se validan:
 
-Acción que detona:
-
-Guarda las rutas de las imágenes que se enviarán al programa en C
-Lista de imágenes
-Muestra las imágenes seleccionadas
-Permite verificar rápidamente qué archivos serán procesados
+* Formato .bmp
+* Máximo de 10 imágenes
+* Evita duplicados
 
 Acción que detona:
+Guarda las rutas de las imágenes que después serán enviadas como argumentos al programa en C.
 
-Sirve como base para construir el comando de ejecución
-Checkboxes de procesamiento
+**Lista de imágenes**
+
+Muestra todas las imágenes seleccionadas, permitiendo verificar rápidamente qué archivos serán procesados.
+
+Acción que detona:
+Funciona como la fuente de datos para construir el comando de ejecución.
+
+**Checkboxes de procesamiento**
 
 Opciones disponibles:
 
---vg → Vertical gris
---vc → Vertical color
---hg → Horizontal gris
---hc → Horizontal color
---bg → Desenfoque gris
---bc → Desenfoque color
+* Vertical gris (--vg)
+* Vertical color (--vc)
+* Horizontal gris (--hg)
+* Horizontal color (--hc)
+* Desenfoque gris (--bg)
+* Desenfoque color (--bc)
 
-Incluye botón de:
-
-Seleccionar / Deseleccionar todo
+Incluye un botón para seleccionar o deseleccionar todas las opciones.
 
 Acción que detona:
+Cada opción agrega un flag al comando que se envía al programa en C, definiendo qué transformaciones se aplican.
 
-Cada checkbox agrega un flag al comando enviado al programa en C
-Selector de threads
-Menú desplegable con opciones:
-6
-12
-18
+**Selector de threads**
+
+Se implementó como un menú desplegable con las opciones 6, 12 y 18.
 
 Acción que detona:
+Define el número de hilos que usará OpenMP en el programa en C.
 
-Define el número de hilos utilizados por OpenMP
-Botón "Procesar"
-Ejecuta el flujo completo del programa
+**Botón "Procesar"**
+
+Ejecuta el flujo completo del programa.
 
 Acción que detona:
-
 Construye y ejecuta un comando como:
+
 para_image.exe 12 imagen1.bmp imagen2.bmp --vg --bc ...
-Se ejecuta mediante subprocess.run()
-Área de resultados
+
+Este comando se ejecuta usando subprocess.run().
+
+**Área de resultados**
 
 Muestra:
 
-Archivos generados
-Tiempo de ejecución
-Mensajes del programa
+* Archivos generados
+* Tiempo de ejecución
+* Mensajes del programa
 
 Acción que detona:
+Recibe la salida estándar del programa en C y la muestra en la interfaz.
 
-Recibe la salida estándar (stdout) del programa en C y la muestra en la interfaz
-Ventana "Sobre nosotros"
-Abre una ventana emergente
-Permite mostrar información del equipo
+**Ventana "Sobre nosotros"**
 
-Acción que detona:
+Abre una ventana emergente donde se puede mostrar información del equipo.
 
-No afecta el procesamiento, solo es informativa
-Conexión entre la interfaz y el programa en C
 
-La integración funciona de la siguiente manera:
 
-El usuario selecciona imágenes y configuraciones
-La interfaz construye un comando dinámico
-Se ejecuta el ejecutable en C usando subprocess
-El programa en C recibe:
-Rutas de imágenes
-Flags de procesamiento
-Número de threads
-Se ejecutan las transformaciones en paralelo con OpenMP
-La salida del programa regresa a Python
-Se muestra en la interfaz
-Flujo completo de ejecución
-Usuario carga imágenes
-Selecciona tipos de procesamiento
-Elige número de threads
-Presiona Procesar
-Python ejecuta el programa en C
-C procesa las imágenes en paralelo
-Se muestran los resultados
+### Conexión entre la interfaz y el programa en C
+
+La integración se realiza de la siguiente manera:
+
+**1.** El usuario selecciona imágenes y configuraciones.
+**2.** La interfaz construye un comando dinámico.
+**3.** Se ejecuta el ejecutable en C usando subprocess.
+**4.** El programa en C recibe:
+*    Rutas de imágenes
+*    Flags de procesamiento
+*    Número de threads
+**5.** Se ejecutan las transformaciones en paralelo con OpenMP.
+**6.** La salida del programa regresa a Python.
+**7.** Se muestra en la interfaz.
+
+### Flujo completo de ejecución
+
+**1.** El usuario carga imágenes
+**2.** Selecciona los tipos de procesamiento
+**3.** Elige el número de threads
+**4.** Presiona "Procesar"
+**5.** Python ejecuta el programa en C
+**6.** C procesa las imágenes en paralelo
+**7.** Se muestran los resultados en pantalla
 
 ## 9. Trabajo futuro (opcional)
 
