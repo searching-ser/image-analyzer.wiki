@@ -316,6 +316,18 @@ Estos flags son interpretados en:
 
 - [para_image.c](C:/Users/EMIS4/OneDrive/Escritorio/ClaseRedes/SisDis/para_image.c)
 
+
+### Tabla de relación UI → flag → backend
+
+| Procesamiento visible en la UI | Checkbox en `main.py` | Flag enviado por la UI | Variable interna en `para_image.c` | Función ejecutada en C | Sufijo de salida |
+|---|---|---|---|---|---|
+| Vertical Gris | `self.cb_vg` | `--vg` | `do_vg` | `inv_img(mask, path)` | `_vg` |
+| Vertical Color | `self.cb_vc` | `--vc` | `do_vc` | `inv_img_color(mask, path)` | `_vc` |
+| Horizontal Gris | `self.cb_hg` | `--hg` | `do_hg` | `inv_img_grey_horizontal(mask, path)` | `_hg` |
+| Horizontal Color | `self.cb_hc` | `--hc` | `do_hc` | `inv_img_color_horizontal(mask, path)` | `_hc` |
+| Blur Gris | `self.cb_bg` | `--bg` | `do_bg` | `desenfoque_grey(path, mask, 27)` | `_bg` |
+| Blur Color | `self.cb_bc` | `--bc` | `do_bc` | `desenfoque(path, mask, 27)` | `_bc` |
+
 ---
 
 ## 5. Ejemplo del comando que arma la UI
