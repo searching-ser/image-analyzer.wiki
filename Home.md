@@ -196,119 +196,358 @@ Solo fue posible capturar evidencia completa en una ejecución con 6 threads.
 ### Documentación de la Interfaz y su Integración
 **Descripción general**
 
-Se desarrolló una interfaz gráfica utilizando PySide6, la cual permite al usuario interactuar de forma sencilla con el programa principal desarrollado en C.
+# Conexión entre la UI y el procesamiento de imágenes
 
-La interfaz funciona como una capa visual que recibe entradas del usuario (imágenes, tipo de procesamiento y número de threads) y ejecuta el programa _para_image.exe_ mediante el uso de subprocess.
+## Resumen general
 
-### Elementos de la interfaz y su función
-**Área de carga de imágenes (Drag & Drop)**
+En el branch actual, la interfaz gráfica sí está conectada con el procesamiento de imágenes. La arquitectura está dividida en dos partes:
 
-Permite arrastrar hasta 10 imágenes en formato .bmp. También incluye un botón para seleccionar archivos manualmente.
+- **Frontend / UI:** implementado en Python con `PySide6`
+- **Backend de procesamiento:** implementado en C con `OpenMP`
 
-Se validan:
+La interfaz gráfica no procesa imágenes directamente. Su trabajo es:
 
-* Formato .bmp
-* Máximo de 10 imágenes
-* Evita duplicados
+1. Permitir al usuario seleccionar o arrastrar imágenes BMP
+2. Permitir seleccionar uno o varios tipos de procesamiento
+3. Permitir seleccionar el número de threads
+4. Construir un comando de ejecución
+5. Ejecutar el programa `para_image.exe`
+6. Mostrar en pantalla la salida del backend
 
-Acción que detona:
-Guarda las rutas de las imágenes que después serán enviadas como argumentos al programa en C.
+---
 
-**Lista de imágenes**
+## 1. Dónde está implementada la UI
 
-Muestra todas las imágenes seleccionadas, permitiendo verificar rápidamente qué archivos serán procesados.
+La interfaz está implementada en:
 
-Acción que detona:
-Funciona como la fuente de datos para construir el comando de ejecución.
+- [main.py](C:/Users/EMIS4/OneDrive/Escritorio/ClaseRedes/SisDis/main.py)
 
-**Checkboxes de procesamiento**
+La dependencia usada para la GUI está declarada en:
 
-Opciones disponibles:
+- [requirements.txt](C:/Users/EMIS4/OneDrive/Escritorio/ClaseRedes/SisDis/requirements.txt)
 
-* Vertical gris (--vg)
-* Vertical color (--vc)
-* Horizontal gris (--hg)
-* Horizontal color (--hc)
-* Desenfoque gris (--bg)
-* Desenfoque color (--bc)
+Framework usado:
 
-Incluye un botón para seleccionar o deseleccionar todas las opciones.
+- `PySide6`
 
-Acción que detona:
-Cada opción agrega un flag al comando que se envía al programa en C, definiendo qué transformaciones se aplican.
+Elementos principales de la interfaz:
 
-**Selector de threads**
+- `QListWidget` para la lista de imágenes
+- `DropListWidget` para soportar drag & drop
+- `QCheckBox` para activar procesamientos
+- `QComboBox` para elegir threads
+- `QTextEdit` para mostrar resultados
 
-Se implementó como un menú desplegable con las opciones 6, 12 y 18.
+---
 
-Acción que detona:
-Define el número de hilos que usará OpenMP en el programa en C.
+## 2. Cómo se conecta la UI con el backend
 
-**Botón "Procesar"**
+La conexión entre la UI y el backend ocurre en la función:
 
-Ejecuta el flujo completo del programa.
+- `run_program()` en [main.py](C:/Users/EMIS4/OneDrive/Escritorio/ClaseRedes/SisDis/main.py)
 
-Acción que detona:
-Construye y ejecuta un comando como:
+Cuando el usuario presiona el botón **Procesar**, la UI:
 
-para_image.exe 12 imagen1.bmp imagen2.bmp --vg --bc ...
+1. Verifica que haya imágenes seleccionadas
+2. Busca el ejecutable `para_image.exe`
+3. Construye un comando de consola
+4. Ejecuta ese comando con `subprocess.run(...)`
+5. Captura `stdout` y `stderr`
+6. Muestra la salida en la caja de resultados
 
-Este comando se ejecuta usando subprocess.run().
+La llamada al backend se hace con:
 
-**Área de resultados**
+```python
+result = subprocess.run(cmd, capture_output=True, text=True)
+```
 
-Muestra:
+Esto significa que la interfaz gráfica usa el ejecutable en C como un proceso externo.
 
-* Archivos generados
-* Tiempo de ejecución
-* Mensajes del programa
+---
 
-Acción que detona:
-Recibe la salida estándar del programa en C y la muestra en la interfaz.
+## 3. Qué parámetros manda la UI
 
-**Ventana "Sobre nosotros"**
+La UI construye un comando con esta forma general:
 
-Abre una ventana emergente donde se puede mostrar información del equipo.
+```text
+para_image.exe <threads> <img1> <img2> ... <imgN> [flags]
+```
 
+### Construcción del comando
 
+Primero agrega el ejecutable y el número de threads:
 
-### Conexión entre la interfaz y el programa en C
+```python
+cmd = [str(executable), self.thread_selector.currentText()]
+```
 
-La integración se realiza de la siguiente manera:
+Después agrega todas las imágenes seleccionadas:
 
-**1.** El usuario selecciona imágenes y configuraciones.
+```python
+for i in range(self.list_widget.count()):
+    cmd.append(self.list_widget.item(i).text())
+```
 
-**2.** La interfaz construye un comando dinámico.
+Finalmente agrega flags según los checkboxes marcados:
 
-**3.** Se ejecuta el ejecutable en C usando subprocess.
+```python
+if self.cb_vg.isChecked(): cmd.append("--vg")
+if self.cb_vc.isChecked(): cmd.append("--vc")
+if self.cb_hg.isChecked(): cmd.append("--hg")
+if self.cb_hc.isChecked(): cmd.append("--hc")
+if self.cb_bg.isChecked(): cmd.append("--bg")
+if self.cb_bc.isChecked(): cmd.append("--bc")
+```
 
-**4.** El programa en C recibe:
+---
 
-*    Rutas de imágenes
-*    Flags de procesamiento
-*    Número de threads
+## 4. Significado de los flags enviados
 
-**5.** Se ejecutan las transformaciones en paralelo con OpenMP.
+Cada checkbox de la UI corresponde a un flag que se manda al backend:
 
-**6.** La salida del programa regresa a Python.
+- `--vg` = Vertical Gris
+- `--vc` = Vertical Color
+- `--hg` = Horizontal Gris
+- `--hc` = Horizontal Color
+- `--bg` = Blur Gris
+- `--bc` = Blur Color
 
-**7.** Se muestra en la interfaz.
+Estos flags son interpretados en:
 
-### Flujo completo de ejecución
+- [para_image.c](C:/Users/EMIS4/OneDrive/Escritorio/ClaseRedes/SisDis/para_image.c)
 
-**1.** El usuario carga imágenes
+---
 
-**2.** Selecciona los tipos de procesamiento
+## 5. Ejemplo del comando que arma la UI
 
-**3.** Elige el número de threads
+Si el usuario selecciona:
 
-**4.** Presiona "Procesar"
+- `12` threads
+- `prueba1.bmp`
+- `prueba2.bmp`
+- procesamientos: Vertical Gris y Blur Color
 
-**5.** Python ejecuta el programa en C
+Entonces la UI arma un comando equivalente a:
 
-**6.** C procesa las imágenes en paralelo
+```text
+para_image.exe 12 C:\ruta\prueba1.bmp C:\ruta\prueba2.bmp --vg --bc
+```
 
-**7.** Se muestran los resultados en pantalla
+---
+
+## 6. Cómo interpreta el backend esos parámetros
+
+El backend está implementado en:
+
+- [para_image.c](C:/Users/EMIS4/OneDrive/Escritorio/ClaseRedes/SisDis/para_image.c)
+
+### Paso 1: leer el número de threads
+
+El primer argumento (`argv[1]`) se interpreta como número de threads:
+
+```c
+int num_threads = atoi(argv[1]);
+```
+
+### Paso 2: inicializar banderas internas
+
+Se inicializan seis variables booleanas:
+
+```c
+int do_vg = 0;
+int do_vc = 0;
+int do_hg = 0;
+int do_hc = 0;
+int do_bg = 0;
+int do_bc = 0;
+```
+
+### Paso 3: detectar flags seleccionados
+
+El backend recorre los argumentos desde `argv[2]`:
+
+```c
+for (int i = 2; i < argc; i++) {
+    if (strcmp(argv[i], "--vg") == 0) do_vg = 1;
+    if (strcmp(argv[i], "--vc") == 0) do_vc = 1;
+    if (strcmp(argv[i], "--hg") == 0) do_hg = 1;
+    if (strcmp(argv[i], "--hc") == 0) do_hc = 1;
+    if (strcmp(argv[i], "--bg") == 0) do_bg = 1;
+    if (strcmp(argv[i], "--bc") == 0) do_bc = 1;
+}
+```
+
+### Paso 4: comportamiento si no se selecciona nada
+
+Si el usuario no marca ningún checkbox, el backend activa automáticamente todos los procesamientos:
+
+```c
+if (!do_vg && !do_vc && !do_hg && !do_hc && !do_bg && !do_bc) {
+    do_vg = do_vc = do_hg = do_hc = do_bg = do_bc = 1;
+}
+```
+
+Eso significa:
+
+- si no eliges nada en la UI, el backend aplica las **6 transformaciones**
+
+---
+
+## 7. Qué pasa cuando se eligen 2, 3, 4 o más procesamientos
+
+La lógica del backend es acumulativa.
+
+### Si se eligen 2 procesamientos
+
+Ejemplo:
+
+- `--vg`
+- `--bc`
+
+Entonces, para cada imagen seleccionada, el programa ejecuta:
+
+- inversión vertical en gris
+- blur color
+
+### Si se eligen 3 procesamientos
+
+Ejemplo:
+
+- `--vg`
+- `--hc`
+- `--bg`
+
+Entonces, para cada imagen, se ejecutan solo esas tres transformaciones.
+
+### Si se eligen 4 procesamientos
+
+Ejemplo:
+
+- `--vc`
+- `--hg`
+- `--hc`
+- `--bc`
+
+Entonces, para cada imagen, se ejecutan únicamente esos cuatro procesos.
+
+### Si se eligen 5 o 6
+
+Se aplican exactamente los que estén activos.
+
+### Si no se elige ninguno
+
+Se ejecutan automáticamente los 6 procesamientos.
+
+---
+
+## 8. Cómo distingue el backend entre imágenes y flags
+
+Todos los argumentos llegan en una sola lista.
+
+El backend distingue imágenes de flags con esta condición:
+
+```c
+if (argv[i][0] == '-') continue;
+```
+
+Eso significa:
+
+- si el argumento empieza con `-`, se trata como flag
+- si no empieza con `-`, se trata como ruta de imagen
+
+Gracias a eso, la línea de comando puede mezclar:
+
+- rutas de imágenes
+- flags de procesamiento
+
+en la misma ejecución.
+
+---
+
+## 9. Cómo se paraleliza el procesamiento
+
+Una vez interpretados los argumentos, el backend configura OpenMP:
+
+```c
+omp_set_num_threads(num_threads);
+```
+
+Y luego usa:
+
+```c
+#pragma omp parallel for
+for (int i = 2; i < argc; i++) {
+```
+
+Dentro del `for`, si el argumento es un flag, se salta.
+
+En la práctica, esto significa que la paralelización principal se hace **por imagen**:
+
+- cada iteración válida del `for` representa una imagen
+- cada hilo puede tomar distintas imágenes
+- sobre cada imagen se aplican las transformaciones seleccionadas
+
+Es decir, el paralelismo actual está planteado sobre el conjunto de imágenes y no como paralelismo interno por filtro.
+
+---
+
+## 10. Cómo se nombran los archivos de salida
+
+El backend toma el nombre base del archivo con:
+
+- `get_base_name()` en [para_image.c](C:/Users/EMIS4/OneDrive/Escritorio/ClaseRedes/SisDis/para_image.c)
+
+Por ejemplo:
+
+- entrada: `C:\imagenes\prueba1.bmp`
+- nombre base: `prueba1`
+
+Luego agrega el sufijo del procesamiento:
+
+- `prueba1_vg.bmp`
+- `prueba1_vc.bmp`
+- `prueba1_hg.bmp`
+- `prueba1_hc.bmp`
+- `prueba1_bg.bmp`
+- `prueba1_bc.bmp`
+
+Los archivos se escriben mediante las funciones de:
+
+- [selec_proc.c](C:/Users/EMIS4/OneDrive/Escritorio/ClaseRedes/SisDis/selec_proc.c)
+
+y se guardan en la carpeta:
+
+```text
+img/
+```
+
+---
+
+## 11. Flujo completo UI → backend
+
+El flujo completo del sistema es:
+
+1. El usuario arrastra o selecciona imágenes BMP en la UI
+2. La UI guarda esas rutas en el `QListWidget`
+3. El usuario marca uno o varios checkboxes de procesamiento
+4. El usuario elige el número de threads
+5. La UI arma un comando con:
+   - `para_image.exe`
+   - número de threads
+   - rutas de imágenes
+   - flags seleccionados
+6. La UI ejecuta el comando con `subprocess.run(...)`
+7. El backend en C interpreta los argumentos
+8. El backend aplica los filtros correspondientes
+9. Las imágenes de salida se guardan en `img/`
+10. La salida del programa se muestra en la caja de resultados de la UI
+
+---
+
+## 12. Resumen corto
+
+La interfaz gráfica en Python funciona como frontend del ejecutable `para_image.exe`. La UI no procesa imágenes directamente; solo construye y ejecuta un comando del sistema con el número de threads, la lista de imágenes seleccionadas y los flags que representan los filtros elegidos por el usuario. El backend en C recibe esos parámetros, activa internamente los procesamientos solicitados y los aplica sobre cada imagen usando OpenMP para paralelizar el trabajo. Si el usuario no selecciona ningún procesamiento, el backend aplica automáticamente las seis transformaciones disponibles.
+
 
 ### DEMO
 [Demo de la interfaz](https://youtu.be/uYrGv_olhn4)
