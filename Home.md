@@ -574,22 +574,128 @@ La interfaz gráfica en Python funciona como frontend del ejecutable `para_image
 
 ---
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Comparación de Rendimiento y Costos: Sistema Distribuido vs AWS vs Hardware Dedicado</h1><h2>Rendimiento del Sistema Distribuido</h2><p>El sistema desarrollado implementa un modelo híbrido de paralelización utilizando MPI para la distribución de imágenes entre nodos y OpenMP para el procesamiento concurrente dentro de cada nodo.</p><p>Las operaciones aplicadas a cada imagen incluyen:</p><ul><li><p>Conversión a escala de grises.</p></li><li><p>Espejo horizontal a color.</p></li><li><p>Espejo vertical a color.</p></li><li><p>Espejo horizontal en escala de grises.</p></li><li><p>Espejo vertical en escala de grises.</p></li><li><p>Desenfoque en escala de grises.</p></li><li><p>Desenfoque a color.</p></li></ul><h3>Métricas de procesamiento</h3>
-Métrica | Valor
--- | --
-Número de imágenes procesadas | 50
-Resolución de imagen | Pendiente
-Tiempo total MPI | Pendiente
-Píxeles totales procesados | Pendiente
-Píxeles por segundo | Pendiente
-Bytes por segundo | Pendiente
+### Comparación de Rendimiento y Costos: Sistema Distribuido vs AWS vs Hardware Dedicado
+### Rendimiento del Sistema Distribuido
 
-<hr><h2>Discusión</h2><p>AWS ofrece ventajas importantes relacionadas con escalabilidad, disponibilidad y ausencia de inversión inicial. Además, permite aumentar o disminuir la capacidad de procesamiento según la demanda del sistema.</p><p>Por otro lado, la adquisición de hardware dedicado implica una inversión inicial más elevada, pero elimina los costos recurrentes asociados al uso continuo de recursos en la nube.</p><p>Para cargas de trabajo ocasionales o proyectos con demanda variable, AWS representa una alternativa flexible y sencilla de administrar. En contraste, para cargas de trabajo constantes y de largo plazo, la adquisición de hardware propio puede resultar económicamente más conveniente después de un periodo determinado de operación.</p><p>La elección final dependerá de factores como presupuesto disponible, frecuencia de uso, requerimientos de escalabilidad y necesidades de mantenimiento de la infraestructura.</p></body></html><!--EndFragment-->
-</body>
-</html>
+El sistema desarrollado implementa un modelo híbrido de paralelización utilizando MPI para la distribución de imágenes entre nodos y OpenMP para el procesamiento concurrente dentro de cada nodo.
 
+Las operaciones aplicadas a cada imagen incluyen:
+
+* Conversión a escala de grises.
+* Espejo horizontal a color.
+* Espejo vertical a color.
+* Espejo horizontal en escala de grises.
+* Espejo vertical en escala de grises.
+* Desenfoque en escala de grises.
+* Desenfoque a color.
+
+## Métricas de procesamiento
+
+| Métrica                   | Valor     |
+|---------------------------|-----------|
+| Número de imágenes procesadas | 50        |
+| Resolución de imagen      | Pendiente |
+| Tiempo total MPI          | Pendiente |
+| Píxeles totales procesados| Pendiente |
+| Píxeles por segundo       | Pendiente |
+| Bytes por segundo         | Pendiente |
+
+
+
+## Comparación de Costos con AWS
+
+Para realizar una comparación equivalente en la nube, se seleccionó una configuración basada en instancias Amazon EC2 con características similares a las máquinas virtuales utilizadas durante las pruebas.
+
+# Configuración AWS
+* Servicio: Amazon EC2
+* Tipo de instancia: c6i.xlarge
+* vCPU: 4
+* Memoria: 8 GiB
+* Sistema operativo: Linux
+* Número de instancias: 3
+* Modelo de pago: On-Demand
+
+# Uso considerado
+* 8 horas por día
+* 5 días por semana
+* 24% de utilización mensual
+
+## Costos estimados
+
+| Concepto                   | Valor        |
+|-----------------------------|--------------|
+| Costo por hora por instancia| 0.2125 USD   |
+| Número de instancias        | 3            |
+| Horas mensuales             | 175.2        |
+| Costo mensual estimado      | 111.69 USD   |
+| Costo anual estimado        | 1,340.28 USD |
+
+
+# Comparación con Hardware Dedicado
+
+Se consideraron las siguientes alternativas comerciales para ejecutar el mismo sistema de procesamiento de imágenes.
+
+
+| Equipo                                                      | Precio (MXN) |
+|-------------------------------------------------------------|--------------|
+| Lenovo ThinkStation P3 Tiny (Intel Core i7-14700, 16 GB RAM)| $32,689      |
+| Lanix Titan Mini (Intel Core i3-1215U, 16 GB RAM)           | $9,709       |
+| Xtreme PC Gaming (AMD Ryzen 5 8500G, 16 GB RAM)             | $15,079      |
+
+
+## Estimación de Rendimiento
+
+Debido a que el código del proyecto no fue ejecutado directamente sobre las plataformas analizadas, no es posible determinar experimentalmente su rendimiento real en píxeles por segundo. Por esta razón, se realizó una estimación teórica tomando como referencia la capacidad de paralelización disponible en cada sistema.
+
+El sistema distribuido utilizado durante las pruebas está compuesto por:
+
+* 3 máquinas virtuales.
+* 4 vCPU por máquina virtual.
+* 8 GB de memoria RAM por máquina virtual.
+* Total aproximado de procesamiento paralelo: 12 vCPU.
+
+Tomando este sistema como referencia (100% de rendimiento), se comparó la cantidad de núcleos e hilos disponibles en cada plataforma candidata.
+
+## Comparación Teórica de Rendimiento
+
+| Plataforma                | Hilos aproximados | Rendimiento relativo estimado |
+|---------------------------|-------------------|-------------------------------|
+| Sistema distribuido actual| 12                | 100%                          |
+| Intel Core i3-1215U       | 8                 | ~67%                          |
+| AMD Ryzen 5 8500G         | 12                | ~100%                         |
+| Intel Core i7-14700       | 28                | ~233%                         |
+
+
+Interpretación de los Resultados
+
+Según esta aproximación, el procesador Intel Core i3-1215U ofrecería aproximadamente dos terceras partes del rendimiento del sistema distribuido utilizado durante las pruebas.
+
+El AMD Ryzen 5 8500G posee una capacidad de paralelización similar al conjunto de máquinas virtuales utilizadas en el proyecto, por lo que se espera un rendimiento comparable en cargas de trabajo altamente paralelizables.
+
+Por su parte, el Intel Core i7-14700 dispone de una cantidad significativamente mayor de núcleos e hilos de ejecución, por lo que teóricamente podría superar el rendimiento del sistema distribuido utilizado como referencia.
+
+Limitaciones de la Estimación
+
+Es importante destacar que estos porcentajes representan únicamente una aproximación teórica y no deben interpretarse como mediciones reales de rendimiento.
+
+El rendimiento efectivo de una aplicación paralela depende de múltiples factores adicionales, entre ellos:
+
+* Frecuencia de operación del procesador.
+* Arquitectura interna y generación del CPU.
+* Instrucciones SIMD disponibles (AVX, AVX2, AVX-512, entre otras).
+* Cantidad y velocidad de memoria RAM.
+* Tamaño y organización de cachés L1, L2 y L3.
+* Velocidad de lectura y escritura del almacenamiento.
+* Eficiencia de la implementación OpenMP.
+* Sobrecarga de comunicación MPI.
+* Costos de sincronización entre procesos e hilos.
+* Eficiencia de distribución de carga.
+* Sistema operativo utilizado.
+* Presencia o ausencia de virtualización.
+
+Asimismo, el sistema distribuido implementado introduce costos de comunicación entre nodos mediante MPI, mientras que una estación de trabajo única ejecuta todas las tareas localmente. Dependiendo del tamaño de las imágenes y de la cantidad de datos intercambiados, esta diferencia puede beneficiar o perjudicar a cualquiera de las plataformas analizadas.
+
+Por lo tanto, los porcentajes mostrados deben considerarse únicamente como una referencia comparativa basada en la capacidad de paralelización disponible y no como una predicción exacta del rendimiento real. La única forma de obtener valores precisos sería ejecutar el mismo conjunto de pruebas sobre cada una de las plataformas bajo condiciones controladas
 
 ## Notas para reutilización
 
