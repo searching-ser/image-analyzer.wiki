@@ -574,6 +574,23 @@ La interfaz gráfica en Python funciona como frontend del ejecutable `para_image
 
 ---
 
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Comparación de Rendimiento y Costos: Sistema Distribuido vs AWS vs Hardware Dedicado</h1><h2>Rendimiento del Sistema Distribuido</h2><p>El sistema desarrollado implementa un modelo híbrido de paralelización utilizando MPI para la distribución de imágenes entre nodos y OpenMP para el procesamiento concurrente dentro de cada nodo.</p><p>Las operaciones aplicadas a cada imagen incluyen:</p><ul><li><p>Conversión a escala de grises.</p></li><li><p>Espejo horizontal a color.</p></li><li><p>Espejo vertical a color.</p></li><li><p>Espejo horizontal en escala de grises.</p></li><li><p>Espejo vertical en escala de grises.</p></li><li><p>Desenfoque en escala de grises.</p></li><li><p>Desenfoque a color.</p></li></ul><h3>Métricas de procesamiento</h3>
+Métrica | Valor
+-- | --
+Número de imágenes procesadas | 50
+Resolución de imagen | Pendiente
+Tiempo total MPI | Pendiente
+Píxeles totales procesados | Pendiente
+Píxeles por segundo | Pendiente
+Bytes por segundo | Pendiente
+
+<hr><h2>Discusión</h2><p>AWS ofrece ventajas importantes relacionadas con escalabilidad, disponibilidad y ausencia de inversión inicial. Además, permite aumentar o disminuir la capacidad de procesamiento según la demanda del sistema.</p><p>Por otro lado, la adquisición de hardware dedicado implica una inversión inicial más elevada, pero elimina los costos recurrentes asociados al uso continuo de recursos en la nube.</p><p>Para cargas de trabajo ocasionales o proyectos con demanda variable, AWS representa una alternativa flexible y sencilla de administrar. En contraste, para cargas de trabajo constantes y de largo plazo, la adquisición de hardware propio puede resultar económicamente más conveniente después de un periodo determinado de operación.</p><p>La elección final dependerá de factores como presupuesto disponible, frecuencia de uso, requerimientos de escalabilidad y necesidades de mantenimiento de la infraestructura.</p></body></html><!--EndFragment-->
+</body>
+</html>
+
+
 ## Notas para reutilización
 
 - Sustituir “configuración” por lo que aplique (threads, bloques, workers, etc.)  
