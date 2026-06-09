@@ -593,12 +593,10 @@ Las operaciones aplicadas a cada imagen incluyen:
 
 | Métrica                   | Valor     |
 |---------------------------|-----------|
-| Número de imágenes procesadas | 50        |
-| Resolución de imagen      | Pendiente |
-| Tiempo total MPI          | Pendiente |
-| Píxeles totales procesados| Pendiente |
-| Píxeles por segundo       | Pendiente |
-| Bytes por segundo         | Pendiente |
+| Número de imágenes procesadas | 150        |
+| Tiempo total de ejecución      | 73 s |
+| Píxeles totales procesados| 4.20 × 10⁹ px|
+| Píxeles por segundo  (Rendimiento)     | 5.71 × 10⁷ px/s |
 
 
 
@@ -658,12 +656,12 @@ Tomando este sistema como referencia (100% de rendimiento), se comparó la canti
 
 ## Comparación Teórica de Rendimiento
 
-| Plataforma                | Hilos aproximados | Rendimiento relativo estimado |
-|---------------------------|-------------------|-------------------------------|
-| Sistema distribuido actual| 12                | 100%                          |
-| Intel Core i3-1215U       | 8                 | ~67%                          |
-| AMD Ryzen 5 8500G         | 12                | ~100%                         |
-| Intel Core i7-14700       | 28                | ~233%                         |
+| Plataforma                | Hilos aproximados | Rendimiento relativo estimado | Rendimiento estimado |
+|---------------------------|-------------------|-------------------------------|----------------------|
+| Sistema distribuido actual| 12                | 100%                          |    5.71 × 10⁷ px/s   |
+| Intel Core i3-1215U       | 8                 | ~67%                          |    3.83 × 10⁷ px/s   |
+| AMD Ryzen 5 8500G         | 12                | ~100%                         |    5.71 × 10⁷ px/s   |
+| Intel Core i7-14700       | 28                | ~233%                         |    1.33 × 10⁸ px/s   |
 
 
 Interpretación de los Resultados
@@ -674,7 +672,38 @@ El AMD Ryzen 5 8500G posee una capacidad de paralelización similar al conjunto 
 
 Por su parte, el Intel Core i7-14700 dispone de una cantidad significativamente mayor de núcleos e hilos de ejecución, por lo que teóricamente podría superar el rendimiento del sistema distribuido utilizado como referencia.
 
-Limitaciones de la Estimación
+
+# Interpretación de la Relación Rendimiento/Costo
+
+Para complementar la comparación, se calculó una relación aproximada de rendimiento/costo utilizando los píxeles por segundo estimados de cada plataforma divididos entre su precio de adquisición.
+
+| Plataforma                  | Rendimiento/Costo (pix/s por MXN) |
+|-----------------------------|-----------------------------------|
+| Lenovo ThinkStation P3 Tiny | ~4,068                            |
+| Lanix Titan Mini            | ~3,945                            |
+| AMD Ryzen 5 8500G           | ~3,787                            |
+
+
+Los resultados muestran que la Lenovo ThinkStation P3 Tiny ofrece la mejor relación rendimiento/costo, ya que su mayor capacidad de procesamiento compensa el precio más elevado. La Lanix Titan Mini presenta una relación rendimiento/costo competitiva gracias a su bajo costo inicial, mientras que la AMD Ryzen 5 8500G ofrece un equilibrio entre desempeño y precio.
+
+Cabe señalar que estos valores corresponden a estimaciones teóricas basadas en la capacidad de paralelización de cada equipo y no sustituyen mediciones experimentales reales.
+
+# Tiempo de Recuperación Frente a AWS
+
+Considerando un costo anual estimado de AWS de 1,340.28 USD (aproximadamente $25,465 MXN anuales), se estimó el tiempo necesario para que el gasto acumulado en la nube alcance el costo de compra de cada equipo.
+
+
+| Plataforma                | Precio (MXN) | Recuperación frente a AWS |
+|---------------------------|--------------|---------------------------|
+| Lanix Titan Mini          | $9,709       | ~4.6 meses                |
+| AMD Ryzen 5 8500G         | $15,079      | ~7.1 meses                |
+| Lenovo ThinkStation P3 Tiny| $32,689     | ~15.4 meses               |
+
+
+Estos resultados sugieren que, para cargas de trabajo continuas y predecibles, la adquisición de hardware propio puede resultar más rentable que utilizar recursos equivalentes en AWS durante periodos prolongados. Sin embargo, AWS sigue ofreciendo ventajas importantes en términos de escalabilidad, flexibilidad y facilidad de administración, especialmente cuando la demanda de procesamiento es variable o temporal.
+
+
+# Limitaciones de la Estimación
 
 Es importante destacar que estos porcentajes representan únicamente una aproximación teórica y no deben interpretarse como mediciones reales de rendimiento.
 
